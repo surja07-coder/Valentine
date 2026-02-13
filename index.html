@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#ff4e8a,#ff9acb);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    z-index:2;
+}
+
+h1{
+    font-size:28px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+p{
+    font-size:18px;
+    margin-top:15px;
+    opacity:0;
+    animation:fadeIn 3s ease-in-out forwards;
+    animation-delay:2s;
+}
+
+.tap{
+    position:absolute;
+    bottom:20px;
+    font-size:14px;
+    opacity:0.8;
+    animation:blink 1.5s infinite;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes blink{
+    50%{opacity:0.3;}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh) scale(1);}
+    100%{transform:translateY(110vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body onclick="createHearts()">
+
+<div class="container">
+    <h1>Happy Valentine's Day My Love ❤️</h1>
+    <p>
+        You are my heart, my happiness, my forever.  
+        Every moment with you is magical.  
+        I love you more than words can express 💕
+    </p>
+</div>
+
+<div class="tap">Tap anywhere for surprise 💖</div>
+
+<audio id="music" loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<script>
+let started=false;
+
+function createHearts(){
+    const music=document.getElementById("music");
+    if(!started){
+        music.play();
+        started=true;
+    }
+
+    for(let i=0;i<25;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+</script>
+
+</body>
+</html>
